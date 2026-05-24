@@ -8,7 +8,7 @@ app.use(bodyParser.json());
 dotenv.config();
 
 const PORT = process.env.PORT || 7000;
-const MONGOURL = process.env.MONGOURL;
+const MONGOURL = process.env.MONGO_URL;
 
 mongoose
   .connect(MONGOURL)
