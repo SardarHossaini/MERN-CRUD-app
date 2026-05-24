@@ -1,4 +1,4 @@
-import User from "../model/userModel";
+import User from "../model/userModel.js";
 
 export const create = async (req, res) => {
   try {
@@ -6,7 +6,7 @@ export const create = async (req, res) => {
     const { email } = newUser;
     const userExist = await User.findOne({ email });
     if (userExist) {
-      res.status(400).json({ message: "User already exists." });
+      return res.status(400).json({ message: "User already exists." });
     }
     const savedData = await newUser.save();
     return res.status(201).json(savedData);

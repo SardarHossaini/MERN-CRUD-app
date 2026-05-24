@@ -2,6 +2,7 @@ import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
+import route from "./routes/userRout.js";
 
 const app = express();
 app.use(bodyParser.json());
@@ -19,3 +20,5 @@ mongoose
     });
   })
   .catch((error) => console.log(error));
+
+app.use("/api", route);
