@@ -1,5 +1,5 @@
 import "./App.css";
-// import AddUser from "./adduser/AddUser";
+import AddUser from "./adduser/AddUser";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import User from "./getUser/User";
 import Update from "./updateuser/Update";
@@ -10,10 +10,10 @@ function App() {
       path: "/",
       element: <User />,
     },
-    // {
-    //   path: "/add",
-    //   element: <AddUser />,
-    // },
+    {
+      path: "/add",
+      element: <AddUser />,
+    },
     {
       path: "/update/:id",
       element: <Update />,
