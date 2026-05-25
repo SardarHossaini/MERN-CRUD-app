@@ -3,7 +3,7 @@ import "./user.css";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
-
+import { Trash2, UserPen } from "lucide-react";
 const User = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => {
@@ -22,7 +22,7 @@ const User = () => {
 
   const deleteUser = async (userId) => {
     await axios
-      .delete(`http://localhost:8000/api/delete/user/${userId}`)
+      .delete(`http://localhost:8000/api/user/${userId}`)
       .then((response) => {
         setUsers((prevUser) => prevUser.filter((user) => user._id !== userId));
         toast.success(response.data.message, { position: "top-right" });
@@ -34,8 +34,8 @@ const User = () => {
 
   return (
     <div className="userTable">
-      <Link to="/add" type="button" class="btn btn-primary">
-        Add User <i class="fa-solid fa-user-plus"></i>
+      <Link to="/add" type="button" className="btn btn-primary">
+        Add User <i className="fa-solid fa-user-plus"></i>
       </Link>
 
       <table className="table table-bordered">
@@ -60,18 +60,17 @@ const User = () => {
                   <Link
                     to={`/update/` + user._id}
                     type="button"
-                    class="btn btn-info"
+                    className="btn btn-info"
                   >
-                    <i class="fa-solid fa-pen-to-square"></i>
+                    <UserPen />
                   </Link>
 
-                  <button
+                  <Trash2
                     onClick={() => deleteUser(user._id)}
-                    type="button"
-                    class="btn btn-danger"
-                  >
-                    <i class="fa-solid fa-trash"></i>
-                  </button>
+                    style={{
+                      color: "red",
+                    }}
+                  />
                 </td>
               </tr>
             );
