@@ -11,10 +11,12 @@ const User = () => {
       try {
         const response = await axios.get("http://localhost:8000/api/users");
         setUsers(response.data);
+        console.log(response.data);
       } catch (error) {
         console.log("Error while fetching data", error);
       }
     };
+
     fetchData();
   }, []);
 
